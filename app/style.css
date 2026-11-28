@@ -1,0 +1,150 @@
+/* Lion City Statistics: a clean, original design.
+   Palette: deep navy ink, warm brick accent, teal for charts, paper background.
+   System font stack only: no webfont is ever fetched. */
+
+:root {
+  --ink: #0f2a43;
+  --muted: #5b6b7a;
+  --line: #e3e8ec;
+  --paper: #f7f5f0;
+  --card: #ffffff;
+  --accent: #c8401f;
+  --teal: #0e7a6d;
+  --blue: #1f6fb2;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a { color: var(--blue); }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Header */
+.site-header {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 20px 0;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; color: #fff; text-decoration: none; }
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 8px;
+  background: var(--accent); color: #fff; font-size: 20px; font-weight: 800;
+  transform: translateY(6px);
+}
+.brand-name { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+.brand-sub { font-size: 13px; color: #b9c6d2; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 12px; }
+.site-nav a {
+  color: #cdd8e2; text-decoration: none; font-size: 14px;
+  padding: 8px 11px; border-radius: 8px 8px 0 0;
+}
+.site-nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.site-nav a.active { color: var(--ink); background: var(--paper); font-weight: 700; }
+
+/* Page */
+.page { max-width: 1020px; margin: 0 auto; padding: 28px 20px 40px; }
+.page h1 { font-size: 34px; margin: 6px 0 8px; letter-spacing: 1px; }
+.page h2 { font-size: 21px; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+.page-sub { color: var(--muted); font-size: 16px; max-width: 640px; }
+.page-kicker, .hero-kicker { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: 2px; margin: 0; }
+.source { color: var(--muted); font-size: 13px; margin: 4px 0 18px; }
+
+/* Hero */
+.hero { padding: 12px 0 6px; }
+.hero h1 { font-size: 44px; }
+.hero-sub { font-size: 17px; color: var(--muted); max-width: 640px; }
+.search {
+  width: 100%; max-width: 520px; margin-top: 16px; padding: 12px 14px;
+  font-size: 16px; border: 2px solid var(--line); border-radius: 10px; background: #fff;
+}
+.search:focus { outline: 3px solid rgba(31,111,178,.35); border-color: var(--blue); }
+
+/* Key indicator cards */
+.key-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.key-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; text-decoration: none; color: var(--ink); display: block;
+}
+.key-card:hover { border-color: var(--blue); box-shadow: 0 2px 10px rgba(15,42,67,.10); }
+.key-label { font-size: 13px; color: var(--muted); }
+.key-value { font-size: 28px; font-weight: 800; margin: 4px 0; }
+.key-source { font-size: 12px; color: var(--muted); }
+
+/* Section cards */
+.section-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.section-card {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; text-decoration: none; color: var(--ink);
+}
+.section-card:hover { border-color: var(--blue); }
+.section-icon { font-size: 26px; }
+.section-name { font-weight: 700; font-size: 17px; }
+.section-blurb { font-size: 13px; color: var(--muted); }
+.section-arrow { margin-left: auto; color: var(--accent); font-weight: 800; }
+
+/* Stat cards */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.stat-label { font-size: 13px; color: var(--muted); }
+.stat-value { font-size: 26px; font-weight: 800; margin: 4px 0; }
+.stat-sub { font-size: 12px; color: var(--muted); }
+
+/* Charts */
+.chart-section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-top: 8px; }
+.chart-section h2 { margin-top: 0; border-bottom: none; padding-bottom: 0; }
+.toggle { display: flex; gap: 8px; margin-bottom: 8px; }
+.toggle-btn {
+  padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; font-size: 14px; cursor: pointer; color: var(--ink);
+}
+.toggle-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chart-box svg { width: 100%; height: auto; display: block; }
+
+/* Share bars */
+.shares { display: grid; gap: 10px; }
+.share-row { display: grid; grid-template-columns: 150px 1fr 52px; align-items: center; gap: 12px; }
+.share-label { font-size: 14px; }
+.share-track { background: #eef1f3; border-radius: 999px; height: 14px; overflow: hidden; }
+.share-fill { height: 100%; border-radius: 999px; }
+.share-value { font-weight: 700; text-align: right; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table th, .data-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table .num { font-weight: 700; white-space: nowrap; }
+.sort-btn { background: none; border: none; font: inherit; font-weight: 700; cursor: pointer; padding: 0; color: var(--ink); }
+
+/* Pager / lists / footer */
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 36px; }
+.pager a { text-decoration: none; font-weight: 700; }
+.sources { line-height: 1.9; }
+.notes p { max-width: 720px; }
+.site-footer {
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 13px;
+  max-width: 1020px; margin: 0 auto; padding: 18px 20px 30px;
+}
+.site-footer a { color: var(--muted); }
+
+/* Phone layout */
+@media (max-width: 720px) {
+  .page { padding: 20px 14px 32px; }
+  .page h1, .hero h1 { font-size: 30px; }
+  .key-grid, .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .section-cards { grid-template-columns: 1fr; }
+  .share-row { grid-template-columns: 110px 1fr 44px; gap: 8px; }
+  .brand-sub { display: none; }
+  .site-nav a { padding: 7px 8px; font-size: 13px; }
+}
